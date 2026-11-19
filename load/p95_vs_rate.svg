@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" font-family="DejaVu Sans, Arial, sans-serif">
+<rect width="960" height="560" fill="#ffffff"/>
+<text x="480.0" y="26" text-anchor="middle" font-size="18" font-weight="bold">p95 времени ответа от частоты запросов</text>
+<line x1="90" y1="480.0" x2="920" y2="480.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="80" y="485.0" text-anchor="end" font-size="13" fill="#374151">0</text>
+<line x1="90" y1="408.3" x2="920" y2="408.3" stroke="#e5e7eb" stroke-width="1"/>
+<text x="80" y="413.3" text-anchor="end" font-size="13" fill="#374151">300</text>
+<line x1="90" y1="336.7" x2="920" y2="336.7" stroke="#e5e7eb" stroke-width="1"/>
+<text x="80" y="341.7" text-anchor="end" font-size="13" fill="#374151">600</text>
+<line x1="90" y1="265.0" x2="920" y2="265.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="80" y="270.0" text-anchor="end" font-size="13" fill="#374151">900</text>
+<line x1="90" y1="193.3" x2="920" y2="193.3" stroke="#e5e7eb" stroke-width="1"/>
+<text x="80" y="198.3" text-anchor="end" font-size="13" fill="#374151">1200</text>
+<line x1="90" y1="121.7" x2="920" y2="121.7" stroke="#e5e7eb" stroke-width="1"/>
+<text x="80" y="126.7" text-anchor="end" font-size="13" fill="#374151">1500</text>
+<line x1="90" y1="50.0" x2="920" y2="50.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="80" y="55.0" text-anchor="end" font-size="13" fill="#374151">1800</text>
+<line x1="90.0" y1="50" x2="90.0" y2="480" stroke="#f1f5f9" stroke-width="1"/>
+<text x="90.0" y="502" text-anchor="middle" font-size="13" fill="#374151">1</text>
+<line x1="173.0" y1="50" x2="173.0" y2="480" stroke="#f1f5f9" stroke-width="1"/>
+<text x="173.0" y="502" text-anchor="middle" font-size="13" fill="#374151">2</text>
+<line x1="256.0" y1="50" x2="256.0" y2="480" stroke="#f1f5f9" stroke-width="1"/>
+<text x="256.0" y="502" text-anchor="middle" font-size="13" fill="#374151">4</text>
+<line x1="339.0" y1="50" x2="339.0" y2="480" stroke="#f1f5f9" stroke-width="1"/>
+<text x="339.0" y="502" text-anchor="middle" font-size="13" fill="#374151">8</text>
+<line x1="422.0" y1="50" x2="422.0" y2="480" stroke="#f1f5f9" stroke-width="1"/>
+<text x="422.0" y="502" text-anchor="middle" font-size="13" fill="#374151">16</text>
+<line x1="505.0" y1="50" x2="505.0" y2="480" stroke="#f1f5f9" stroke-width="1"/>
+<text x="505.0" y="502" text-anchor="middle" font-size="13" fill="#374151">32</text>
+<line x1="588.0" y1="50" x2="588.0" y2="480" stroke="#f1f5f9" stroke-width="1"/>
+<text x="588.0" y="502" text-anchor="middle" font-size="13" fill="#374151">64</text>
+<line x1="671.0" y1="50" x2="671.0" y2="480" stroke="#f1f5f9" stroke-width="1"/>
+<text x="671.0" y="502" text-anchor="middle" font-size="13" fill="#374151">128</text>
+<line x1="754.0" y1="50" x2="754.0" y2="480" stroke="#f1f5f9" stroke-width="1"/>
+<text x="754.0" y="502" text-anchor="middle" font-size="13" fill="#374151">256</text>
+<line x1="837.0" y1="50" x2="837.0" y2="480" stroke="#f1f5f9" stroke-width="1"/>
+<text x="837.0" y="502" text-anchor="middle" font-size="13" fill="#374151">512</text>
+<line x1="920.0" y1="50" x2="920.0" y2="480" stroke="#f1f5f9" stroke-width="1"/>
+<text x="920.0" y="502" text-anchor="middle" font-size="13" fill="#374151">1024</text>
+<line x1="90" y1="50" x2="90" y2="480" stroke="#111827" stroke-width="1.5"/>
+<line x1="90" y1="480" x2="920" y2="480" stroke="#111827" stroke-width="1.5"/>
+<text x="505.0" y="532" text-anchor="middle" font-size="14">Частота, запросов/с (логарифмическая шкала)</text>
+<text transform="translate(26,265.0) rotate(-90)" text-anchor="middle" font-size="14">p95, мс</text>
+<line x1="90" y1="360.6" x2="920" y2="360.6" stroke="#dc2626" stroke-width="2" stroke-dasharray="8 5"/>
+<text x="912" y="352.6" text-anchor="end" font-size="13" fill="#dc2626">порог 500 мс</text>
+<polyline points="90.0,473.3 173.0,477.6 256.0,476.9 339.0,477.3 422.0,473.6 505.0,477.4 588.0,473.8 671.0,474.2 754.0,476.4 837.0,473.6 920.0,219.6" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+<circle cx="90.0" cy="473.3" r="4" fill="#2563eb"/>
+<circle cx="173.0" cy="477.6" r="4" fill="#2563eb"/>
+<circle cx="256.0" cy="476.9" r="4" fill="#2563eb"/>
+<circle cx="339.0" cy="477.3" r="4" fill="#2563eb"/>
+<circle cx="422.0" cy="473.6" r="4" fill="#2563eb"/>
+<circle cx="505.0" cy="477.4" r="4" fill="#2563eb"/>
+<circle cx="588.0" cy="473.8" r="4" fill="#2563eb"/>
+<circle cx="671.0" cy="474.2" r="4" fill="#2563eb"/>
+<circle cx="754.0" cy="476.4" r="4" fill="#2563eb"/>
+<circle cx="837.0" cy="473.6" r="4" fill="#2563eb"/>
+<circle cx="920.0" cy="219.6" r="4" fill="#2563eb"/>
+<text x="920.0" y="207.6" text-anchor="middle" font-size="12" fill="#2563eb">1090</text>
+<polyline points="173.0,472.6 256.0,473.0 339.0,473.0 422.0,473.0 505.0,473.0 588.0,473.0 671.0,473.0 754.0,471.8 837.0,102.6" fill="none" stroke="#ea580c" stroke-width="2.5"/>
+<circle cx="173.0" cy="472.6" r="4" fill="#ea580c"/>
+<circle cx="256.0" cy="473.0" r="4" fill="#ea580c"/>
+<circle cx="339.0" cy="473.0" r="4" fill="#ea580c"/>
+<circle cx="422.0" cy="473.0" r="4" fill="#ea580c"/>
+<circle cx="505.0" cy="473.0" r="4" fill="#ea580c"/>
+<circle cx="588.0" cy="473.0" r="4" fill="#ea580c"/>
+<circle cx="671.0" cy="473.0" r="4" fill="#ea580c"/>
+<circle cx="754.0" cy="471.8" r="4" fill="#ea580c"/>
+<circle cx="837.0" cy="102.6" r="4" fill="#ea580c"/>
+<text x="837.0" y="90.6" text-anchor="middle" font-size="12" fill="#ea580c">1580</text>
+<line x1="110" y1="68" x2="136" y2="68" stroke="#2563eb" stroke-width="3"/><text x="144" y="73" font-size="13">смешанный профиль</text>
+<line x1="110" y1="92" x2="136" y2="92" stroke="#ea580c" stroke-width="3"/><text x="144" y="97" font-size="13">тяжёлая операция GET /api/summary</text>
+</svg>
