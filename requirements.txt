@@ -4,3 +4,7 @@ psycopg2-binary
 requests
 pytest
 httpx
+boto3>=1.36
+python-dotenv
+Pillow>=10.1
+pypdf>=6

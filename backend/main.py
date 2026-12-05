@@ -6,6 +6,7 @@ import psycopg2
 from psycopg2.extras import RealDictCursor
 from dotenv import load_dotenv
 
+
 # Загружаем переменные окружения
 load_dotenv()
 
@@ -14,6 +15,13 @@ app = FastAPI(title="Library Service API", version="0.1.0")
 def get_db_connection():
     # Подключение к БД, возвращаем строки в виде словарей (dict)
     return psycopg2.connect(os.getenv("DATABASE_URL"), cursor_factory=RealDictCursor)
+
+
+if os.getenv('MEDIA_ENABLED') == '1':
+    from backend.media import create_media_router, storage_settings
+
+    storage_settings()
+    app.include_router(create_media_router(get_db_connection))
 
 
 @app.get("/api/books")
@@ -99,17 +107,16 @@ def get_summary():
     conn = get_db_connection()
     cur = conn.cursor()
     try:
-        # Экземпляры на руках
-        cur.execute("SELECT COUNT(*) as count FROM oleg_gusev.checkouts WHERE return_date IS NULL")
-        on_hand = cur.fetchone()['count']
-        
-        # Просроченные экземпляры (восстановленный блок)
+        # Оба показателя используют один проход по незакрытым выдачам.
         cur.execute("""
-            SELECT COUNT(*) as count 
+            SELECT COUNT(*) AS on_hand,
+                   COUNT(*) FILTER (WHERE due_date < CURRENT_DATE) AS overdue
             FROM oleg_gusev.checkouts 
-            WHERE return_date IS NULL AND due_date < CURRENT_DATE
+            WHERE return_date IS NULL
         """)
-        overdue = cur.fetchone()['count']
+        counts = cur.fetchone()
+        on_hand = counts['on_hand']
+        overdue = counts['overdue']
         
         # Топ-5 популярных книг
         cur.execute("""
