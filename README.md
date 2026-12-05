@@ -141,3 +141,48 @@ SCENARIO=heavy RATE=32 DURATION=60s k6 run load/test.js
 | GET /api/books | page, size | {"items": [...], "total": N} | 401 |
 | POST /api/checkouts | copy_id, reader_id | 201 и запись о выдаче | 401, 403, 404 |
 | GET /api/summary | - | Сводка: выдано на руки, просрочено, популярные книги | 401 |
+
+## ДЗ № 3: обложки и сканы в S3
+
+Изменение не затрагивает контракт трёх исходных маршрутов. Сводка считает открытые и просроченные выдачи одним SQL-запросом с `FILTER`; запрос рейтинга книг не изменён.
+
+Для демонстрации нужен отдельный экземпляр S3 или локальный S3rver (`npm install -g s3rver`):
+
+```bash
+mkdir -p /tmp/oksp-dz3-objects
+s3rver --address 127.0.0.1 --port 4568 --directory /tmp/oksp-dz3-objects --configure-bucket library
+```
+
+В другом терминале укажи `DATABASE_URL` тестовой базы; следующая команда добавляет таблицу к уже применённой `database/schema.sql`. Тестовые ключи ниже действуют только для локального S3rver:
+
+```bash
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f database/media.sql
+export MEDIA_ENABLED=1 S3_ENDPOINT_URL=http://127.0.0.1:4568 S3_BUCKET=library AWS_DEFAULT_REGION=us-east-1
+export AWS_ACCESS_KEY_ID=S3RVER AWS_SECRET_ACCESS_KEY=S3RVER
+python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+```
+
+Медиамаршруты отключены по умолчанию. При `MEDIA_ENABLED=1` обязательны явные `S3_ENDPOINT_URL` и `S3_BUCKET`. Запускай демонстрацию только на `127.0.0.1`: разграничения ролей нет, персональные документы загружать нельзя. Карточка книги — `/books/1`. `POST /api/books/{id}/media/{cover|scan}` принимает PNG (`image/png`) или PDF (`application/pdf`) до 8 МиБ, проверяет структуру файла; `GET` возвращает содержимое. Повторный `POST` для существующего файла возвращает 409. В PostgreSQL остаются метаданные и ключ `books/{id}/{kind}/{sha256}`.
+
+### Воспроизведение измерений
+
+На отдельной базе с заполнением `working` и запущенным API:
+
+```bash
+python -m load.measure_media before /tmp/oksp-media-results
+python -m database.migrate_media --book-id 1
+python -m load.measure_media after /tmp/oksp-media-results
+python -m pytest -q tests/
+```
+
+При отсутствии файлов в ДЗ № 2 команда `before` загружает подготовленные PNG и PDF в `BYTEA` у книги 1. Мигратор записывает объект, проверяет содержимое обратным чтением и только потом очищает `content`. Повторный запуск пропускает готовые строки. Команда `after` проверяет размеры и SHA-256, а затем отправляет отдельный PDF для книги 2. Для повторного эксперимента используй свежую базу и новый бакет: очистка PostgreSQL не удаляет объекты из S3, а ошибка коммита после записи объекта может оставить объект без строки-метаданных.
+
+SQL-замер: `python -m load.inspect_summary after /tmp/oksp-sql-results` (для исходной версии запусти тот же модуль с `before` и с импортом `backend` из отдельного checkout ДЗ № 2). Ключ `--single` делает один запрос — удобно с `PGAPPNAME` и `PGOPTIONS='-c log_statement=all'` в выделенной БД.
+
+Нагрузочный запуск делает свежее заполнение `working` перед каждой ступенью и сохраняет JSON k6 и CSV ресурсов. **Запускать только с выделенной БД**: заполнение удаляет данные в таблицах проекта, включая метаданные файлов при наличии `book_media`. Маршруты файлов не входят в старые нагрузки `mixed` и `heavy`.
+
+```bash
+bash load/compare_dz3.sh after /tmp/oksp-k6-results
+```
+
+Для исходной серии запусти этот же скрипт из рабочего каталога checkout ДЗ № 2, передав абсолютный путь к скрипту и ярлык `before`. Для каждой серии нужны свободный порт 8000 и отсутствующий подкаталог результата (`before` или `after`). Скрипт проверяет, что сборщик записал полные ресурсные замеры. `MIXED_RATES`, `HEAVY_RATES` и `DURATION` переопределяют стандартные ступени (30 с).
