@@ -1,0 +1,29 @@
+time="2026-12-13T18:40:49+03:00" level=warning msg="Insufficient VUs, reached 128 active VUs and cannot initialize more" executor=constant-arrival-rate scenario=summary
+
+
+  █ TOTAL RESULTS 
+
+    CUSTOM
+    api1_ok........................: 464    20.321855/s
+    api2_ok........................: 464    20.321855/s
+    unexpected_response............: 0      0/s
+
+    HTTP
+    http_req_duration..............: med=2.77s p(95)=4.87s max=6.64s
+      { expected_response:true }...: med=2.77s p(95)=4.87s max=6.64s
+    http_req_failed................: 0.00%  0 out of 928
+    http_reqs......................: 928    40.643711/s
+
+    EXECUTION
+    dropped_iterations.............: 993    43.490523/s
+    iteration_duration.............: med=2.77s p(95)=4.87s max=6.64s
+    iterations.....................: 928    40.643711/s
+    vus............................: 58     min=24       max=128
+    vus_max........................: 128    min=64       max=128
+
+    NETWORK
+    data_received..................: 454 kB 20 kB/s
+    data_sent......................: 76 kB  3.3 kB/s
+
+
+

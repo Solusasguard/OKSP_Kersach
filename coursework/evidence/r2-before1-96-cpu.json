@@ -1,0 +1,17 @@
+{
+  "db": {
+    "usage_usec": 45829055,
+    "nr_periods": 231,
+    "nr_throttled": 228
+  },
+  "api1": {
+    "usage_usec": 5527897,
+    "nr_periods": 232,
+    "nr_throttled": 23
+  },
+  "proxy": {
+    "usage_usec": 228141,
+    "nr_periods": 196,
+    "nr_throttled": 0
+  }
+}
